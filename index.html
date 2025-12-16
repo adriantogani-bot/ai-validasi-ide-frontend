@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Validasi Ide Bisnis</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gradient-to-br from-slate-950 via-slate-900 to-indigo-950 text-slate-100 min-h-screen">
+
+  <div class="max-w-xl sm:max-w-2xl lg:max-w-4xl mx-auto px-4 py-8 sm:py-12">
+
+    <!-- HEADER -->
+    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3">
+      AI Validasi Ide Bisnis
+    </h1>
+
+    <p class="text-slate-300 text-sm sm:text-base mb-6">
+      Analisis cepat kelayakan ide bisnis menggunakan AI
+    </p>
+
+    <!-- INPUT CARD -->
+    <div class="bg-slate-900/80 backdrop-blur rounded-xl p-4 sm:p-6 shadow-lg border border-slate-800">
+      <label class="block text-sm text-slate-400 mb-2">
+        Deskripsikan ide bisnis Anda
+      </label>
+
+      <textarea
+        id="ideaInput"
+        rows="4"
+        class="w-full rounded-lg bg-slate-800 text-slate-100 p-3 text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-indigo-500 resize-none"
+        placeholder="Contoh: Menjual minuman sehat untuk pekerja kantoran"
+      ></textarea>
+
+      <button
+        onclick="submitIdea()"
+        class="mt-4 w-full bg-indigo-600 hover:bg-indigo-700 active:scale-[0.98] transition rounded-lg py-3 font-semibold text-sm sm:text-base"
+      >
+        Analisis Ide
+      </button>
+    </div>
+
+    <!-- RESULT -->
+    <div id="resultBox"
+      class="mt-8 hidden bg-slate-900/80 rounded-xl p-4 sm:p-6 border border-slate-800">
+
+      <h2 class="text-lg sm:text-xl font-semibold mb-3 flex items-center gap-2">
+        📊 Hasil Analisis AI
+      </h2>
+
+      <pre
+        id="resultText"
+        class="text-sm sm:text-base leading-relaxed whitespace-pre-wrap text-slate-200"
+      ></pre>
+    </div>
+
+  </div>
+
+  <script>
+    async function submitIdea() {
+      const idea = document.getElementById("ideaInput").value;
+      const resultBox = document.getElementById("resultBox");
+      const resultText = document.getElementById("resultText");
+
+      resultBox.classList.remove("hidden");
+      resultText.textContent = "⏳ Menganalisis ide bisnis...";
+
+      const res = await fetch("https://ai-validasi-ide-backend.onrender.com/validate-idea", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ idea })
+      });
+
+      const data = await res.json();
+      resultText.textContent = data.result;
+    }
+  </script>
+
+</body>
+</html>
